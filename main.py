@@ -1,31 +1,40 @@
-"""Entry for the Viral AI One-Line Jokes bounty.
+"""Viral AI One-Line Jokes entry: the 2 a.m. triage escalation.
 
-Writes one original joke line to /output/entry.txt.
+Spec: write exactly one original joke line (1-280 chars, single line,
+UTF-8) to /output/entry.txt.
 
-The joke runs on an itinerary mechanism: the setup promises a
-relaxing day, then the list contradicts it three times — fourteen
-museums, three airports, lunch in another country — before the
-final tag schedules the nap for next Tuesday, so the relaxation
-itself is the last thing the plan gets around to. Each specific
-number does separate work: the museum count shows over-planning,
-the airports show scale blindness, Belgium shows geography
-blindness, and Tuesday turns rest into a deferred task.
+Why this line: the setup is a universally recognised moment (listing
+symptoms to a machine in the middle of the night), then three booked
+appointments escalate in parallel structure -- doctor, therapist,
+priest -- so the laugh peaks on the final word instead of mid-list.
+Every specific is load-bearing: 2 a.m. sets the panic, Thursday to
+Saturday makes the over-triage feel scheduled and real, and the
+priest converts medical anxiety into a dark surprise in one beat.
 """
 
-from pathlib import Path
+import os
 
-JOKE = (
-    "My AI planned a relaxing day in Paris: 14 museums, 3 airports, "
-    "lunch in Belgium, and a nap scheduled for next Tuesday."
-)
+PARTS = [
+    "At 2 a.m. I listed my symptoms to an AI; it booked a doctor for Thursday, ",
+    "a therapist for Friday, and a priest for Saturday.",
+]
 
-TARGET = Path("/output/entry.txt")
+OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(JOKE, encoding="utf-8")
+def render() -> str:
+    line = "".join(PARTS)
+    assert "\n" not in line
+    assert 1 <= len(line) <= 280
+    return line
+
+
+def emit() -> None:
+    text = render()
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(text)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
